@@ -1,21 +1,31 @@
 package de.htwberlin.lobby;
 
+import jakarta.persistence.*;
+
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
+@Entity
 public class TimeBlock {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String personName;
+
+    @Enumerated(EnumType.STRING)
     private DayOfWeek dayOfWeek;
+
     private LocalTime startTime;
     private LocalTime endTime;
 
-    public TimeBlock(Long id, String personName, DayOfWeek dayOfWeek, LocalTime startTime, LocalTime endTime) {
-        this.id = id;
+    public TimeBlock() {}
+
+    public TimeBlock(String personName, DayOfWeek dayOfWeek, LocalTime startTime, LocalTime endtime){
         this.personName = personName;
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
-        this.endTime = endTime;
+        this.endTime = endtime;
     }
 
     public Long getId() {
@@ -27,7 +37,7 @@ public class TimeBlock {
     }
 
     public String getPersonName() {
-        return personName;
+        return this.personName;
     }
 
     public void setPersonName(String personName) {
@@ -35,7 +45,7 @@ public class TimeBlock {
     }
 
     public DayOfWeek getDayOfWeek() {
-        return dayOfWeek;
+        return this.dayOfWeek;
     }
 
     public void setDayOfWeek(DayOfWeek dayOfWeek) {
@@ -43,7 +53,7 @@ public class TimeBlock {
     }
 
     public LocalTime getStartTime() {
-        return startTime;
+        return this.startTime;
     }
 
     public void setStartTime(LocalTime startTime) {
@@ -51,7 +61,7 @@ public class TimeBlock {
     }
 
     public LocalTime getEndTime() {
-        return endTime;
+        return this.endTime;
     }
 
     public void setEndTime(LocalTime endTime) {
