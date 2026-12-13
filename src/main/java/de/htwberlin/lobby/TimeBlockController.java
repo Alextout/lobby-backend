@@ -25,4 +25,14 @@ public class TimeBlockController {
     public List<TimeBlock> getAllTimeBlocks() {
         return service.getAllTimeBlocks();
     }
+
+    @DeleteMapping("/timeblocks/{id}")
+    public void deleteTimeBlock(@PathVariable long id) {
+        service.deleteTimeBlock(id);
+    }
+
+    @PutMapping("/timeblocks/{id}")
+    public TimeBlock updateTimeBlock(@PathVariable long id, @RequestBody TimeBlock timeBlock) {
+        return service.updateTimeBlock(id, timeBlock);
+    }
 }
